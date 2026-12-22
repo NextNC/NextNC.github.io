@@ -1,511 +1,776 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <meta name="description" content="Fullstack Engineer - Personal site of Nuno Carvalhão" />
-    <meta name="author" content="Nuno Carvalhão" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuno Carvalhão, AI Product Engineer</title>
+<meta name="description" content="AI Product Engineer in Lisbon, Lead Engineer at Cozero. I build LLM agents, evals and full-stack products with TypeScript, React and Node.js.">
+<meta name="author" content="Nuno Carvalhão">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#EFF3F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#06141A" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://nunocarvalhao.com/">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/site-sans.woff2" as="font" type="font/woff2" crossorigin>
 
-    <title>Nuno Carvalhao</title>
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://nunocarvalhao.com/">
+<meta property="og:site_name" content="Nuno Carvalhão">
+<meta property="og:title" content="Nuno Carvalhão, AI Product Engineer">
+<meta property="og:description" content="Lead Engineer at Cozero, based in Lisbon. LLM agents, evals, TypeScript, React, Node.js.">
+<meta property="og:image" content="https://nunocarvalhao.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nuno Carvalhão, AI Product Engineer, Lead Engineer at Cozero">
+<meta property="profile:first_name" content="Nuno">
+<meta property="profile:last_name" content="Carvalhão">
+<meta name="twitter:card" content="summary_large_image">
 
-    <!-- Bootstrap core CSS -->
-    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://nunocarvalhao.com/#nuno",
+  "name": "Nuno Carvalhão",
+  "url": "https://nunocarvalhao.com/",
+  "image": "https://nunocarvalhao.com/img/profile.jpg",
+  "email": "mailto:nuno.carvalhao@gmail.com",
+  "jobTitle": "Lead AI Product Engineer",
+  "description": "AI Product Engineer with 7+ years in software development. Main engineer on Cozero Intelligence, an AI assistant that answers questions about carbon data.",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Cozero",
+    "url": "https://www.cozero.io/"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lisbon",
+    "addressCountry": "PT"
+  },
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Universidade Nova de Lisboa (FCT NOVA)"
+  },
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "name": "Master's degree, Electrical and Computer Engineering",
+    "credentialCategory": "degree",
+    "educationalLevel": "Master's degree"
+  },
+  "knowsAbout": [
+    "AI agents",
+    "Large language models (LLM)",
+    "LLM evaluation",
+    "Tool calling",
+    "Prompt engineering",
+    "Guardrails",
+    "TypeScript",
+    "React",
+    "TanStack",
+    "Angular",
+    "Node.js",
+    "Bun",
+    "NestJS",
+    "GraphQL",
+    "Java",
+    "Spring Boot",
+    "PostgreSQL",
+    "MongoDB",
+    "Redis",
+    "SQL",
+    "Amazon Web Services (AWS)",
+    "Kubernetes",
+    "Docker",
+    "CircleCI",
+    "Technical leadership",
+    "Software architecture",
+    "Code review",
+    "Teaching"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/nuno-carvalh%C3%A3o-4a42bb132",
+    "https://github.com/NextNC"
+  ]
+}
+</script>
 
-    <!-- Custom fonts for this template -->
-    <link
-      href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:100,200,300,400,500,600,700,800,900"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i"
-      rel="stylesheet"
-    />
-    <link
-      href="vendor/font-awesome/css/font-awesome.min.css"
-      rel="stylesheet"
-    />
-    <link href="vendor/devicons/css/devicons.min.css" rel="stylesheet" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.rawgit.com/konpa/devicon/df6431e323547add1b4cf45992913f15286456d3/devicon.min.css"
-    />
-    <link
-      href="vendor/simple-line-icons/css/simple-line-icons.css"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.13.0/devicon.min.css">
-    <meta property="og:url" content="http://nunocarvalhao.com" />
-    <meta property="og:title" content="Nuno Carvalhão" />
-    <meta property="og:image" content="img/profile.jpg" />
+<style>
+@font-face {
+  font-family: "Site Sans";
+  src: url("/fonts/site-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-stretch: 100% 112%;
+  font-display: swap;
+}
 
-    <!-- Custom styles for this template -->
-    <link href="css/resume.min.css" rel="stylesheet" />
+:root {
+  color-scheme: light dark;
+  --base-top: #EFF3F3;
+  --base-end: #D9E5E6;
+  --veil: #EDF2F2;
+  --far: url("/img/far-light.webp");
+  --near: url("/img/near-light.webp");
+  --ink: #07191F;
+  --muted: #3A525B;
+  --line: #07191F26;
+  --link: #0A5666;
+  --deep: #0B4654;
+  --on-deep: #FFFFFF;
+  --signal: #E08A1E;
+  --glass: #F6FAFA8C;
+  --glass-bar: #F6FAFAB8;
+  --glass-solid: #F6FAFA;
+  --rim-tint: #F6FAFA2E;
+  --tinted: #0B4654DB;
+  --edge: #FFFFFFF2;
+  --edge-soft: #FFFFFF66;
+  --shade: #0B3B4759;
+  --lit: #FFFFFFB8;
+  --gutter: 1rem;
+  --bar-top: 0.75rem;
+  --bar-h: 3.5rem;
+  --brand: 1.0625rem;
+  --brand-x: 3.375rem;
+  --h1: min(11.4vw, 8.6rem);
+  --hero-top: 24svh;
+  --settle: calc(var(--hero-top) + var(--h1) / 2 - var(--bar-top) - var(--bar-h) / 2);
+  --tick: 60%;
+}
+@media (min-width: 62rem) {
+  :root { --gutter: 2rem; --bar-top: 1rem; --bar-h: 3.75rem; --hero-top: 22svh; }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --base-top: #06141A;
+    --base-end: #0A2129;
+    --veil: #071820;
+    --far: url("/img/far-dark.webp");
+    --near: url("/img/near-dark.webp");
+    --ink: #EDF5F5;
+    --muted: #A9BFC5;
+    --line: #EDF5F526;
+    --link: #8FDCE0;
+    --deep: #BDEBEA;
+    --on-deep: #06141A;
+    --signal: #F5A63C;
+    --glass: #0C262F80;
+    --glass-bar: #0C262FB8;
+    --glass-solid: #0F2A33;
+    --rim-tint: #D6F4F20D;
+    --tinted: #BDEBEAE0;
+    --edge: #D6F4F28C;
+    --edge-soft: #D6F4F21F;
+    --shade: #000000A6;
+    --lit: #D6F4F224;
+  }
+}
 
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-151437506-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 6rem; }
+body {
+  margin: 0;
+  background: var(--base-top);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 "Site Sans", system-ui, "Segoe UI", sans-serif;
+  timeline-scope: --reading;
+}
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+p, li { text-wrap: pretty; }
+ul, ol { list-style: none; }
+h1, h2, h3 { font-weight: 650; font-stretch: 112%; letter-spacing: -0.025em; line-height: 1.12; text-wrap: balance; }
+a { color: var(--link); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 0.5rem; }
+.page { width: min(100% - 2 * var(--gutter), 72rem); margin: 0 auto; }
+.skip { position: fixed; z-index: 40; left: 1rem; top: -5rem; padding: 0.75rem 1.25rem; border-radius: 0.75rem; background: var(--glass-solid); }
+.skip:focus { top: 0.75rem; }
 
-      gtag('config', 'UA-151437506-1');
-    </script>
+/* Background */
+.scene { position: fixed; inset: 0; height: 100lvh; z-index: -1; overflow: hidden; background: linear-gradient(var(--base-top), var(--base-end)); }
+.sheet { position: absolute; inset: -14% -12% -30%; }
+.sheet div { height: 100%; background: center / cover no-repeat; }
+.far div { background-image: var(--far); }
+.near div { background-image: var(--near); }
+.veil { position: absolute; inset: 0; background: var(--veil); opacity: 0.8; }
 
-  </head>
+/* Glass */
+.glass {
+  position: relative;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(14px) saturate(1.7);
+  backdrop-filter: var(--refract, blur(14px) saturate(1.7));
+  box-shadow: 0 1.5rem 3rem -1.75rem var(--shade), 0 0.125rem 0.375rem -0.125rem var(--shade);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: linear-gradient(155deg, var(--edge) 4%, var(--edge-soft) 32%, transparent 55%, var(--edge-soft) 78%, var(--edge));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 0.5rem var(--edge-soft), inset 0 -0.75rem 1.5rem -1.25rem var(--edge);
+  pointer-events: none;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass: var(--glass-solid); --glass-bar: var(--glass-solid); --glass-card: var(--glass-solid); }
+}
 
-  <body id="page-top">
-    <nav
-      class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top"
-      id="sideNav"
-    >
-      <a class="navbar-brand js-scroll-trigger" href="#page-top">
-        <span class="d-block d-lg-none"></span>
-        <span class="d-none d-lg-block">
-          <img
-            class="img-fluid img-profile rounded-circle mx-auto mb-2"
-            src="img/profile.jpg"
-            alt=""
-          />
-        </span>
-      </a>
-      <button
-        class="navbar-toggler"
-        type="button"
-        data-toggle="collapse"
-        data-target="#navbarSupportedContent"
-        aria-controls="navbarSupportedContent"
-        aria-expanded="false"
-        aria-label="Toggle navigation"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a role="button" class="btn btn-dark" target="_blank" href="/CV.pdf"
-              >Download CV</a
-            >
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#about">About</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#experience"
-              >Experience</a
-            >
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#education">Education</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#skills"
-              >Skills</a
-            >
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#interests"
-              >Interests</a
-            >
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#awards"
-              >Certificates</a
-            >
-          </li>
-        </ul>
-      </div>
-    </nav>
+/* Phones: blur only where something shows through */
+@media (max-width: 47.99rem) {
+  .btn.tinted, .now .card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .now .card { background: var(--glass-card, color-mix(in srgb, var(--glass-solid) 84%, transparent)); }
+}
 
-    <div class="container-fluid p-0">
-      <br />
+/* Navigation */
+.edge { position: fixed; z-index: 9; inset: 0 0 auto; height: calc(var(--bar-top) + var(--bar-h) + 0.75rem); background: linear-gradient(var(--veil) 8%, transparent); pointer-events: none; }
+.bar {
+  position: fixed;
+  z-index: 10;
+  top: var(--bar-top);
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar-h);
+  padding: 0 0.5rem 0 0.625rem;
+  border-radius: 99rem;
+  background: var(--glass-bar);
+}
+.bar a { color: var(--ink); text-decoration: none; }
+.bar a:focus-visible { border-radius: 99rem; }
+.brand { display: flex; align-items: center; gap: 0.5rem; }
+.brand img { display: block; width: 2.25rem; height: 2.25rem; border-radius: 50%; }
+.brand span { font-size: var(--brand); line-height: 1; font-weight: 650; font-stretch: 112%; letter-spacing: -0.035em; white-space: nowrap; }
+.sections { display: none; }
+.bar .cv { padding: 0.55rem 1.1rem; border-radius: 99rem; background: var(--deep); color: var(--on-deep); font-size: 0.9375rem; font-weight: 600; line-height: 1.35; white-space: nowrap; }
+.gauge { position: absolute; left: 1.75rem; right: 1.75rem; bottom: 0; height: 2px; border-radius: 2px; background: var(--signal); transform-origin: left; transform: scaleX(0); }
+@media (min-width: 62rem) {
+  .bar { padding-right: 0.625rem; }
+  .gauge { display: none; }
+  .sections { position: relative; display: flex; margin-left: auto; margin-right: 0.75rem; }
+  .sections a { position: relative; padding: 0.55rem 0.9rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.35; }
+  .focus-lens {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: 99rem;
+    background: var(--lit);
+    box-shadow: inset 0 0 0 1px var(--edge-soft), inset 0 1px 0 var(--edge), 0 0.25rem 0.75rem -0.375rem var(--shade);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+}
 
-      <section class="resume-section p-3 p-lg-5 d-flex d-column" id="about">
-        <div class="my-auto">
-          <h1 class="mb-0">
-            Nuno
-            <span class="text-primary">Carvalhão</span>
-          </h1>
-          <div class="subheading mb-5">
-            <a href="mailto:nuno.carvalhao@gmail.com"
-              >nuno.carvalhao@gmail.com</a
-            >
-          </div>
-          <p class="mb-5">
-            Master in Eletrical and Computers Engineering <br />I'm currently
-            working at Altar.io as lead Fullstack Developer <br />Currently, I'm
-            using technologies like Angular, GatsbyJS, NodeJS, GraphQL, MongoDB,
-            Docker and bit of DevOps on a everyday basis.
-          </p>
-          <ul class="list-inline list-social-icons mb-0">
-            <li class="list-inline-item">
-              <a
-                href="https://www.facebook.com/"
-                target="_blank"
-              >
-                <span class="fa-stack fa-lg">
-                  <i class="fa fa-circle fa-stack-2x"></i>
-                  <i class="fa fa-facebook fa-stack-1x fa-inverse"></i>
-                </span>
-              </a>
-            </li>
+/* Hero */
+.hero { min-height: 100svh; padding-top: var(--hero-top); padding-bottom: 3rem; }
+h1 { width: max-content; font-size: var(--h1); line-height: 1; letter-spacing: -0.035em; white-space: nowrap; transform-origin: left center; pointer-events: none; }
+.headline { margin-top: 1.5rem; font-size: clamp(1.5rem, 3.1vw, 2.375rem); line-height: 1.2; font-weight: 600; font-stretch: 106%; letter-spacing: -0.02em; text-wrap: balance; }
+.topics { margin-top: 0.75rem; font-size: clamp(1.0625rem, 1.5vw, 1.25rem); font-weight: 500; text-wrap: balance; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 2.25rem; }
+.btn { display: inline-flex; align-items: center; min-height: 3.25rem; padding: 0.5rem 1.5rem; border-radius: 99rem; color: var(--ink); font-weight: 600; text-decoration: none; transition: transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.btn:focus-visible { border-radius: 99rem; }
+.btn:hover { transform: scale(1.035); }
+.btn:active { transform: scale(0.97); }
+.btn.tinted { background: var(--tinted); color: var(--on-deep); }
+.actions .plain { padding: 0.6rem 0.5rem; color: var(--ink); font-weight: 600; }
+@media (max-width: 47.99rem) {
+  .actions .plain { margin-left: -0.5rem; }
+}
+@media (max-width: 22.5rem) {
+  :root { --brand: 0.9375rem; }
+  .btn { padding: 0.5rem 1.25rem; }
+  .bar .cv { padding: 0.55rem 0.875rem; }
+}
 
-            <li class="list-inline-item">
-              <a
-                href="https://www.linkedin.com/in/nuno-carvalhão-4a42bb132"
-                target="_blank"
-              >
-                <span class="fa-stack fa-lg">
-                  <i class="fa fa-circle fa-stack-2x"></i>
-                  <i class="fa fa-linkedin fa-stack-1x fa-inverse"></i>
-                </span>
-              </a>
-            </li>
-            <li class="list-inline-item">
-              <a href="https://github.com/NextNC" target="_blank">
-                <span class="fa-stack fa-lg">
-                  <i class="fa fa-circle fa-stack-2x"></i>
-                  <i class="fa fa-github fa-stack-1x fa-inverse"></i>
-                </span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+/* Current work */
+.work { padding: 2rem 0 3rem; }
+.panel { padding: clamp(1.5rem, 4.6vw, 4rem); border-radius: clamp(1.75rem, 3.4vw, 2.75rem); }
+.panel h2 { font-size: clamp(2.375rem, 7.2vw, 5.25rem); line-height: 1; letter-spacing: -0.04em; }
+.lead { max-width: 38ch; margin-top: 1.25rem; font-size: clamp(1.25rem, 2.3vw, 1.75rem); line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; text-wrap: pretty; }
+.panel .visit { display: inline-block; margin-top: 1rem; padding: 0.25rem 0; color: var(--ink); font-weight: 600; }
+.flow { position: relative; margin-top: 3rem; }
+.flow ol { display: grid; gap: 2rem; }
+.flow li { position: relative; padding-left: 4.75rem; }
+.flow h3 { font-size: 1.25rem; font-stretch: 106%; letter-spacing: -0.015em; }
+.flow li p { margin-top: 0.3rem; line-height: 1.5; text-wrap: balance; }
+.node { position: absolute; left: 0; top: -0.25rem; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--deep); color: var(--on-deep); box-shadow: 0 0 0 0.375rem var(--lit); }
+.node svg { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0.875rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.wire { position: absolute; left: 1.5625rem; top: 1.25rem; bottom: 3rem; width: 2px; background: var(--line); overflow: clip; overflow-clip-margin: 0.5rem; }
+.wire i { position: absolute; inset: 0; background: var(--signal); transform-origin: top; }
+.spark { display: none; }
+@media (min-width: 62rem) {
+  .flow { margin-top: 4rem; }
+  .flow ol { grid-template-columns: repeat(4, 1fr); }
+  .flow li { padding: 5.25rem 0 0; }
+  .node { top: 0; width: 3.5rem; height: 3.5rem; }
+  .node svg { padding: 0.9375rem; }
+  .wire { left: 0; right: 0; top: 1.6875rem; bottom: auto; width: auto; height: 2px; }
+  .wire i { transform-origin: left; }
+}
 
-      <section
-        class="resume-section p-3 p-lg-5 d-flex flex-column"
-        id="experience"
-      >
-        <div class="my-auto">
-          <h2 class="mb-5">Experience</h2>
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <img class="avatar" src="img/altar.png" />
+/* Reading sections */
+.reading { view-timeline: --reading block; }
+.block { display: grid; gap: 1.75rem; padding: 4.5rem 0; scroll-margin-top: -4rem; }
+.block h2 { font-size: clamp(1.875rem, 3.2vw, 2.5rem); letter-spacing: -0.03em; }
+.statement { max-width: 32ch; font-size: clamp(1.375rem, 2.6vw, 2rem); line-height: 1.32; font-weight: 500; letter-spacing: -0.018em; text-wrap: pretty; }
+.statement + .statement { margin-top: 1.1em; }
+@media (min-width: 62rem) {
+  .block { grid-template-columns: 17rem 1fr; gap: 3rem; padding: 6rem 0; scroll-margin-top: -5rem; }
+  .block h2 { position: sticky; top: 7rem; align-self: start; }
+}
 
-              <h3 class="mb-0">Software Architect</h3>
-              <div class="subheading mb-3">Altario</div>
-              <p>
-                I'm currently working directly with Altar's CTO doing product architectural decisions and working as lead full stack developer.
-              </p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">Dec 2020 - Present</span>
-            </div>
-          </div>
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <img class="avatar" src="img/altar.png" />
+.career { position: relative; view-timeline: --career block; view-timeline-inset: var(--tick) calc(99.9% - var(--tick)); }
+.rail { position: absolute; left: 0.5625rem; top: 1.5rem; bottom: 1.5rem; width: 2px; background: var(--line); }
+.rail i { position: absolute; inset: 0; background: linear-gradient(var(--signal), var(--link) 30%); transform-origin: top; }
+.role { position: relative; padding: 0 0 0 2.5rem; view-timeline: --role block; view-timeline-inset: var(--tick) calc(99.9% - var(--tick)); }
+.role + .role { margin-top: 3.25rem; }
+.dot { position: absolute; left: 0; top: 0.25rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 2px solid var(--muted); background: var(--veil); }
+.dot i { position: absolute; inset: 0.1875rem; border-radius: 50%; background: var(--link); }
+.role h3 { font-size: 1.5rem; }
+.when { margin-top: 0.3rem; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.role h3 ~ p:not(.when), .role ul { margin-top: 0.75rem; }
+.role li { position: relative; padding-left: 1.25rem; }
+.role li + li { margin-top: 0.3rem; }
+.role li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 0.625rem; height: 2px; background: var(--link); }
+.role .stack { color: var(--muted); }
+.now .card { padding: 1.5rem; border-radius: 1.75rem; }
+.now .dot { top: 1.75rem; border-color: var(--signal); }
+.now .dot i { background: var(--signal); }
+.now .dot::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--signal); opacity: 0; }
+.now h3 { font-size: clamp(1.5rem, 3vw, 2.125rem); }
+.now li::before { background: var(--signal); }
+.now .when, .now .stack { color: var(--ink); }
+@media (min-width: 62rem) {
+  .now .card { padding: 2.25rem 2.5rem; border-radius: 2.25rem; }
+  .now .dot { top: 2.75rem; }
+  .role { padding-left: 3rem; }
+  .role:not(.now) { padding-left: 5.5rem; }
+}
 
-              <h3 class="mb-0">Fullstack Engineer</h3>
-              <div class="subheading mb-3">Altario</div>
-              <p>
-                 Full stack developer using technologies such as Angular, NodeJS, K8s, AWS and MongoDB.
-              </p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">Mar 2019 - Dec 2020</span>
-            </div>
-          </div>
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <img class="avatar" src="img/upacademy.png" />
+.skills > div { padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.skills dt { color: var(--muted); font-weight: 500; }
+.skills dd { font-size: clamp(1.125rem, 1.8vw, 1.375rem); line-height: 1.45; color: var(--muted); letter-spacing: -0.01em; }
+.skills b { color: var(--ink); font-weight: 650; }
+.note { margin-top: 1rem; color: var(--muted); }
+@media (min-width: 40rem) {
+  .skills > div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; align-items: baseline; }
+}
+.packages { margin-top: 1.75rem; }
+.packages li { border-top: 1px solid var(--line); }
+.packages a { display: block; padding: 0.95rem 0; font-size: 1.125rem; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.packages a:hover { text-decoration: underline; }
+.schools { display: grid; gap: 2rem; }
+.schools h3 { font-size: 1.25rem; line-height: 1.25; }
+.schools p { margin-top: 0.4rem; }
+@media (min-width: 48rem) { .schools { grid-template-columns: 1fr 1fr; } }
 
-              <h3 class="mb-0">IT teacher</h3>
-              <div class="subheading mb-3">UpAcademy</div>
-              <p>
-                I gave lessons about JSE (Java Standard Edition), JEE (Java Enterprise Edition), SpringBoot, SQL and frontend (Angular 7).
-              </p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">Out 2018 - Mar 2019</span>
-            </div>
-          </div>
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <img class="avatar" src="img/KBZ.png" />
+/* Contact */
+.contact { min-height: 92svh; padding: 7.5rem 0 3rem; scroll-margin-top: -6rem; }
+.contact h2 { font-size: clamp(3rem, 11vw, 7.5rem); line-height: 1; letter-spacing: -0.045em; }
+.contact > p { margin-top: 1rem; font-size: clamp(1.25rem, 2.3vw, 1.75rem); font-weight: 500; letter-spacing: -0.01em; }
+.motion { justify-self: start; margin-top: 3rem; padding: 0.4rem 0; border: 0; background: none; color: var(--ink); font: 500 0.9375rem/1.4 inherit; font-family: inherit; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 
-              <h3 class="mb-0">Master's Thesis</h3>
-              <div class="subheading mb-3">Knowledgebiz</div>
-              <p>
-                I was proposed to do the dissertation in a project.
-                In which I am responsible for develop a smart shelf capable
-                of communicating with other shelves and collecting inventory data such as:
-                <ul>
-                  <li>Product identification</li>
-                  <li>Product Positioning</li>
-                  <li>Product disposal</li>
-                </ul>
-              </p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">Mar 2018 - Dec 2018</span>
-            </div>
-          </div>
+/* Motion */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .sheet div { will-change: transform; animation: drift-far 44s ease-in-out infinite alternate; }
+  .near div { animation: drift-near 34s ease-in-out infinite alternate; }
+  .now .dot::after { animation: ping 3.2s ease-out infinite; }
+  [data-still] .sheet div, [data-still] .dot::after { animation-play-state: paused; }
 
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <img class="avatar" src="img/Navigator.png" />
-              <h3 class="mb-0">Internship</h3>
-              <div class="subheading mb-3">The Navigator Company</div>
-              <p>
-                One month intership in a maintenance team in the paper industry.
-              </p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">Jan 2016 - Fev 2016</span>
-            </div>
-          </div>
-        </div>
-      </section>
+  @supports (animation-timeline: scroll()) {
+    .sheet { will-change: transform; animation: rise linear both; animation-timeline: scroll(root); }
+    .near { animation-name: rise-near; }
+    .veil { opacity: 0; animation: calm linear both, clear linear forwards; animation-timeline: --reading; animation-range: entry 0% entry 45vh, exit 42% exit 92%; }
+    .edge { animation: land linear both; animation-timeline: scroll(root); animation-range: 0px 12rem; }
+    .gauge { animation: grow-x linear both; animation-timeline: scroll(root); }
 
-      <section
-        class="resume-section p-3 p-lg-5 d-flex flex-column"
-        id="education"
-      >
-        <div class="my-auto">
-          <h2 class="mb-5">Education</h2>
+    .flies h1 { position: relative; animation: settle linear both, leave linear both; animation-timeline: scroll(root); animation-range: 0px var(--settle), var(--settle) calc(var(--settle) + 1px); }
+    .docks h1 { z-index: 20; }
+    .flies .brand span { animation: land linear both; animation-timeline: scroll(root); animation-range: var(--settle) calc(var(--settle) + 1px); }
 
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <img class="avatar" src="img/UNL.png" alt="" />
-              <h3 class="mb-0">Universidade Nova de Lisboa - FCT NOVA</h3>
-              <div class="subheading mb-3">
-                Master's in Eletrical and Computers Engineering
-              </div>
-              <div>
-                Specialization in Robotics, Digital and Sensorial Systems and
-                Networks.
-              </div>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">2013 - 2019</span>
-            </div>
-          </div>
-          <br />
-          <div class="resume-item d-flex flex-column flex-md-row">
-            <div class="resume-content mr-auto">
-              <img class="avatar" src="img/eddisrupt.png" alt="" />
-              <h3 class="mb-0">Eddisrupt</h3>
-              <div class="subheading mb-3">Bootcamp</div>
-              <p>
-                Six months Bootcamp about Web Development and NodeJS
-              </p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">Mar 2018 - Sep 2018</span>
-            </div>
-          </div>
-          <br />
+    .panel { animation: surface linear both; animation-timeline: view(); animation-range: entry 0% entry 65vh; }
+    .arrive { animation: arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 32vh; }
+    .rail i { animation: grow-y linear both; animation-timeline: --career; animation-range: cover 0% cover 100%; }
+    .dot i { animation: pop linear both; animation-timeline: --role; animation-range: cover 0% cover 14%; }
 
-          <div class="resume-item d-flex flex-column flex-md-row">
-            <div class="resume-content mr-auto">
-              <img class="avatar" src="img/AGH.png" alt="" />
-              <h3 class="mb-0">AGH University of Science and Technology</h3>
-              <div class="subheading mb-3">ERASMUS</div>
-              <p>
-                Six months ERASMUS in Krakow
-              </p>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">Out 2017 - Mar 2018</span>
-            </div>
-          </div>
-          <br />
+    .flow { view-timeline: --flow block; }
+    .wire i { animation: grow-y linear both; animation-timeline: --flow; animation-range: entry 40% cover 62%; }
+    .node { animation: wake linear both; animation-timeline: --flow; animation-range: cover calc(16% + var(--i) * 12%) cover calc(23% + var(--i) * 12%); }
+    @media (min-width: 62rem) {
+      .wire i { animation-name: grow-x; animation-range: entry 60% cover 58%; }
+      .spark { display: block; position: absolute; left: 0; right: 0; top: 1.25rem; height: 0.875rem; animation: travel linear both; animation-timeline: --flow; animation-range: entry 60% cover 58%; }
+      .spark::after { content: ""; position: absolute; right: -0.4375rem; width: 0.875rem; height: 0.875rem; border-radius: 50%; background: var(--signal); box-shadow: 0 0 1.25rem 0.25rem var(--signal); }
+    }
+  }
+}
+@keyframes drift-far { from { transform: translate3d(-2.5%, -1.5%, 0) rotate(-0.8deg); } to { transform: translate3d(3%, 2%, 0) rotate(1deg); } }
+@keyframes drift-near { from { transform: translate3d(3.5%, 1.5%, 0) rotate(1deg); } to { transform: translate3d(-3.5%, -2%, 0) rotate(-1.2deg); } }
+@keyframes rise { to { transform: translate3d(0, -7%, 0); } }
+@keyframes rise-near { to { transform: translate3d(0, -17%, 0); } }
+@keyframes calm { from { opacity: 0; } to { opacity: 0.86; } }
+@keyframes clear { from { opacity: 0.86; } to { opacity: 0.1; } }
+@keyframes settle { to { transform: translate3d(var(--brand-x), 0, 0) scale(var(--k)); } }
+@keyframes leave { to { opacity: 0; } }
+@keyframes land { from { opacity: 0; } }
+@keyframes surface { from { transform: translate3d(0, 5rem, 0) scale(0.9); } }
+@keyframes arrive { from { opacity: 0.15; transform: translate3d(0, 3.5rem, 0) scale(0.97); } }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes travel { from { transform: translateX(-100%); } }
+@keyframes wake { from { opacity: 0.35; transform: scale(0.72); } 60% { transform: scale(1.08); } }
+@keyframes pop { from { transform: scale(0); } 60% { transform: scale(1.35); } to { transform: scale(1); } }
+@keyframes ping { from { opacity: 0.8; transform: scale(1); } 70%, to { opacity: 0; transform: scale(2.2); } }
 
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <img class="avatar" src="img/ILS.png" alt="" />
-              <h3 class="mb-0">ILS - International Language School</h3>
-              <div class="subheading mb-3">First Certificate in English</div>
-              <div>
-                English studies
-              </div>
-            </div>
-            <div class="resume-date text-md-right">
-              <span class="text-primary">2011 - 2013</span>
-            </div>
-          </div>
-        </div>
-      </section>
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root { --glass: var(--glass-solid); --glass-bar: var(--glass-solid); --glass-card: var(--glass-solid); }
+  .glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .btn.tinted { background: var(--deep); }
+}
+@media print {
+  .scene, .bar, .hero .actions, .motion { display: none; }
+}
+</style>
+</head>
 
-      <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="skills">
-        <div class="my-auto">
-          <h2 class="mb-5">Skills</h2>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="scene" aria-hidden="true">
+  <div class="sheet far"><div></div></div>
+  <div class="sheet near"><div></div></div>
+  <div class="veil"></div>
+</div>
 
-          <div class="subheading mb-3">
-            Programming Languages &amp; Frameworks
-          </div>
-          <ul class="list-inline list-icons">
-            <!-- <li class="list-inline-item">
-              <i class="devicons devicons-html5"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-css3"></i>
-            </li> -->
-            <li class="list-inline-item">
-              <i class="devicons devicons-javascript"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-npm"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-java"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicon-c-plain"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-mongodb"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicon-mysql-plain-wordmark"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-react"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-angularjs"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicon-nodejs-plain"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicon-angularjs-plain"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicon-git-plain"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicons-angularjs"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="devicons devicon-kubernetes-plain"></i>
-            </li>
-          </ul>
+<div class="edge" aria-hidden="true"></div>
+<header class="bar glass page" data-lens="18">
+  <a class="brand" href="#top"><img src="/img/profile.jpg" width="200" height="200" alt=""><span>Nuno Carvalhão</span></a>
+  <nav class="sections" aria-label="Sections">
+    <a href="#work">AI work</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#open-source">Open source</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="cv" href="/CV.pdf">Open CV</a>
+  <span class="gauge" aria-hidden="true"></span>
+</header>
 
-          <div class="subheading mb-3"></div>
-          <ul class="fa-ul mb-0">
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              JavaScript
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              NPM
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              Java
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              MongoDB
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              PostgresSQL
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              React
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              GatsbyJS
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              GraphQL
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              NodeJS
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              Angular
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              NestJS
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              AWS (Amazon Web Services)
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              Docker
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              Kubernetes
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              CI/CD
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              Git
-            </li>
-          </ul>
-          <br />
-          <div class="subheading mb-3">Languages</div>
-          <ul class="fa-ul mb-0">
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              Inglês (Comprehension - B2; Writing - B2; Reading - B2)
-            </li>
-            <li>
-              <i class="fa-li fa fa-check"></i>
-              Espanhol (Comprehension - A2; Writing - A1; Reading - A2)
-            </li>
-          </ul>
-        </div>
-      </section>
+<main id="main" class="page">
 
-      <section
-        class="resume-section p-3 p-lg-5 d-flex flex-column"
-        id="interests"
-      >
-        <div class="my-auto">
-          <h2 class="mb-5">Interests</h2>
-          <ul>
-            <li>Sports</li>
-            <li>Tech Meetings</li>
-            <li>Travel</li>
-            <li>IOT</li>
-            <li>Web</li>
-            <li>Open Source</li>
-          </ul>
-        </div>
-      </section>
+<section class="hero" aria-labelledby="name">
+  <h1 id="name">Nuno Carvalhão</h1>
+  <p class="headline">AI Product Engineer, Lead Engineer at Cozero</p>
+  <p class="topics">LLM agents, evals, TypeScript, React, Node.js</p>
+  <div class="actions">
+    <a class="btn glass tinted" data-lens="16" href="/CV.pdf">Open my CV (PDF)</a>
+    <!--email_off--><a class="btn glass" data-lens="16" href="mailto:nuno.carvalhao@gmail.com">Email me</a><!--/email_off-->
+    <a class="plain" href="https://www.linkedin.com/in/nuno-carvalh%C3%A3o-4a42bb132">LinkedIn</a>
+    <a class="plain" href="https://github.com/NextNC">GitHub</a>
+  </div>
+</section>
 
-      <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="awards">
-        <div class="my-auto">
-          <h2 class="mb-5">Certificates</h2>
-          <ul class="fa-ul mb-0">
-            <li>
-              <i class="fa-li fa fa-trophy text-warning"></i>
-              First Certificate in English
-            </li>
-          </ul>
-        </div>
-      </section>
+<section class="work" id="work" aria-labelledby="work-title">
+  <div class="panel glass" data-lens="38">
+    <h2 id="work-title">Cozero Intelligence</h2>
+    <p class="lead">An AI assistant that answers questions about carbon data. I'm its main engineer.</p>
+    <a class="visit" href="https://www.cozero.io/intelligence">Visit Cozero Intelligence</a>
+    <div class="flow">
+    <span class="wire" aria-hidden="true"><i></i></span>
+    <span class="spark" aria-hidden="true"></span>
+    <ol>
+      <li style="--i: 0">
+        <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.6A7.5 7.5 0 1 1 20 11.5z"/><path d="M10.3 9.7a2 2 0 1 1 2.7 1.9c-.5.2-.8.6-.8 1.1v.3M12.2 15.2v.01"/></svg></span>
+        <h3>Question</h3>
+        <p>Someone asks about carbon data.</p>
+      </li>
+      <li style="--i: 1">
+        <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="5.5" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="18" cy="18.5" r="2"/><path d="M8.5 12H16M8 10.5l8-4.2M8 13.5l8 4.2"/></svg></span>
+        <h3>LLM agent</h3>
+        <p>I built the agent, with tool calling.</p>
+      </li>
+      <li style="--i: 2">
+        <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.55 3.1 2.8 7 2.8s7-1.25 7-2.8V6M5 12v6c0 1.55 3.1 2.8 7 2.8s7-1.25 7-2.8v-6"/></svg></span>
+        <h3>Customer data</h3>
+        <p>The agent answers from it.</p>
+      </li>
+      <li style="--i: 3">
+        <span class="node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 2.6v5.4c0 4.6-2.9 7.9-7 10-4.1-2.1-7-5.4-7-10V5.6z"/><path d="M8.9 12l2.2 2.2 4.1-4.4"/></svg></span>
+        <h3>Evals and guardrails</h3>
+        <p>I built them to catch wrong answers.</p>
+      </li>
+    </ol>
     </div>
+  </div>
+</section>
 
-    <!-- Bootstrap core JavaScript -->
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<div class="reading">
 
-    <!-- Plugin JavaScript -->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+<section class="block" id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About</h2>
+  <div class="arrive">
+    <p class="statement">I'm an AI Product Engineer with 7+ years in software development. I build AI agents and full-stack products with TypeScript, React and Node.js.</p>
+    <p class="statement">I own features end to end, from idea to production. I'm based in Lisbon, Portugal, and work remotely with European teams.</p>
+  </div>
+</section>
 
-    <!-- Custom scripts for this template -->
-    <script src="js/resume.min.js"></script>
-  </body>
+<section class="block" id="experience" aria-labelledby="experience-title">
+  <h2 id="experience-title">Experience</h2>
+  <div class="career">
+    <span class="rail" aria-hidden="true"><i></i></span>
+
+    <article class="role now">
+      <span class="dot" aria-hidden="true"><i></i></span>
+      <div class="card glass" data-lens="28">
+        <h3>Lead AI Product Engineer, Cozero</h3>
+        <p class="when"><time datetime="2025-11">Nov 2025</time> to present, remote</p>
+        <p>Main engineer on Cozero Intelligence, an AI assistant for carbon data.</p>
+        <ul>
+          <li>Built an LLM agent with tool calling that answers from customer data.</li>
+          <li>Built evals and guardrails that catch wrong answers.</li>
+          <li>Own features end to end.</li>
+        </ul>
+        <p class="stack">TypeScript, React, TanStack, Node.js, PostgreSQL, AWS</p>
+      </div>
+    </article>
+
+    <article class="role">
+      <span class="dot" aria-hidden="true"><i></i></span>
+      <h3>Senior Full Stack Engineer, Cozero</h3>
+      <p class="when"><time datetime="2022-03">Mar 2022</time> to <time datetime="2025-11">Nov 2025</time>, remote</p>
+      <p>Full-stack development of a carbon accounting platform for enterprises.</p>
+      <ul>
+        <li>Rebuilt bulk data import as a background process.</li>
+        <li>Built the recalculation of emissions when source data changes.</li>
+        <li>Improved import and database performance.</li>
+      </ul>
+      <p class="stack">TypeScript, React, Node.js, NestJS, PostgreSQL, AWS, Kubernetes</p>
+    </article>
+
+    <article class="role">
+      <span class="dot" aria-hidden="true"><i></i></span>
+      <h3>Full Stack Engineer, ALTAR.io</h3>
+      <p class="when"><time datetime="2019-03">Mar 2019</time> to <time datetime="2022-03">Mar 2022</time></p>
+      <p>Full-stack development of web products. Worked with the CTO on product architecture.</p>
+      <p class="stack">TypeScript, Angular, Node.js, MongoDB, PostgreSQL, Redis, Kubernetes, CircleCI</p>
+    </article>
+
+    <article class="role">
+      <span class="dot" aria-hidden="true"><i></i></span>
+      <h3>IT Teacher, UP Academy</h3>
+      <p class="when"><time datetime="2018-10">Oct 2018</time> to <time datetime="2019-03">Mar 2019</time></p>
+      <p>Taught Java, Spring Boot, SQL and Angular.</p>
+    </article>
+  </div>
+</section>
+
+<section class="block" id="skills" aria-labelledby="skills-title">
+  <h2 id="skills-title">Skills</h2>
+  <div class="arrive">
+    <dl class="skills">
+      <div>
+        <dt>AI</dt>
+        <dd><b>AI agents, large language models (LLM), LLM evaluation, tool calling, prompt engineering, guardrails</b></dd>
+      </div>
+      <div>
+        <dt>Full stack</dt>
+        <dd><b>TypeScript, React, TanStack, Node.js,</b> Bun, NestJS, Angular, GraphQL, Java, Spring Boot</dd>
+      </div>
+      <div>
+        <dt>Data</dt>
+        <dd><b>PostgreSQL,</b> MongoDB, Redis, SQL</dd>
+      </div>
+      <div>
+        <dt>Cloud</dt>
+        <dd><b>Amazon Web Services (AWS),</b> Kubernetes, Docker, CircleCI</dd>
+      </div>
+      <div>
+        <dt>Leadership</dt>
+        <dd><b>Technical leadership, code review,</b> software architecture, teaching</dd>
+      </div>
+    </dl>
+    <p class="note">Bold marks the skills in my current role.</p>
+  </div>
+</section>
+
+<section class="block" id="open-source" aria-labelledby="open-source-title">
+  <h2 id="open-source-title">Open source</h2>
+  <div class="arrive">
+    <p class="statement">My NestJS packages had 130,000 npm downloads in the year to December 2026.</p>
+    <ul class="packages">
+      <li><a href="https://www.npmjs.com/package/@nextnm/nestjs-ses">@nextnm/nestjs-ses</a></li>
+      <li><a href="https://www.npmjs.com/package/@nextnm/nestjs-mailgun">@nextnm/nestjs-mailgun</a></li>
+      <li><a href="https://www.npmjs.com/package/@nextnm/nestjs-next-guard">@nextnm/nestjs-next-guard</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="block" id="education" aria-labelledby="education-title">
+  <h2 id="education-title">Education</h2>
+  <div class="schools arrive">
+    <div>
+      <h3>Master's degree, Electrical and Computer Engineering</h3>
+      <p>Universidade Nova de Lisboa (FCT NOVA)</p>
+    </div>
+    <div>
+      <h3>Erasmus exchange, six months</h3>
+      <p>AGH University of Science and Technology, Kraków, 2017 to 2018</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Contact</h2>
+  <p>Email me or send me a message on LinkedIn.</p>
+  <div class="actions">
+    <!--email_off--><a class="btn glass tinted" data-lens="16" href="mailto:nuno.carvalhao@gmail.com">nuno.carvalhao@gmail.com</a><!--/email_off-->
+    <a class="btn glass" data-lens="16" href="https://www.linkedin.com/in/nuno-carvalh%C3%A3o-4a42bb132">LinkedIn</a>
+  </div>
+  <button class="motion" type="button" hidden>Pause background</button>
+</section>
+
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const chromium = /Chrome\/\d/.test(navigator.userAgent);
+
+  /* The name shrinks to the exact size of its slot in the bar. */
+  const title = document.querySelector('h1');
+  const slot = document.querySelector('.brand span');
+  const measure = () => root.style.setProperty('--k', parseFloat(getComputedStyle(slot).fontSize) / parseFloat(getComputedStyle(title).fontSize));
+  if (!calm && CSS.supports('animation-timeline: scroll()')) {
+    measure();
+    root.classList.add('flies');
+    /* Older Safari can leave the large name painted, so there it passes under the bar. */
+    root.classList.toggle('docks', chromium || +(/Version\/(\d+)/.exec(navigator.userAgent) || [])[1] >= 27);
+    addEventListener('resize', measure);
+  }
+
+  const nav = document.querySelector('.sections');
+  const links = [...nav.querySelectorAll('a')];
+  const lens = Object.assign(document.createElement('span'), { className: 'focus-lens' });
+  lens.setAttribute('aria-hidden', 'true');
+  nav.prepend(lens);
+  let current = null;
+  const place = () => {
+    lens.style.opacity = current ? 1 : 0;
+    if (!current || !current.offsetWidth) return;
+    lens.style.width = current.offsetWidth + 'px';
+    lens.style.transform = `translateX(${current.offsetLeft}px)`;
+  };
+  const select = link => {
+    if (link === current) return;
+    const from = current && lens.offsetWidth ? { x: current.offsetLeft, w: current.offsetWidth } : null;
+    if (current) current.removeAttribute('aria-current');
+    current = link;
+    if (link) link.setAttribute('aria-current', 'true');
+    place();
+    if (from && link && link.offsetWidth && !calm) {
+      lens.animate([
+        { transform: `translateX(${from.x}px) scaleX(${from.w / link.offsetWidth})`, transformOrigin: 'left' },
+        { transform: `translateX(${link.offsetLeft}px)`, transformOrigin: 'left' }
+      ], { duration: 520, easing: 'cubic-bezier(0.3, 1.25, 0.4, 1)' });
+    }
+  };
+  const watched = links.map(a => document.querySelector(a.hash)).map(t => t.closest('section'));
+  const inView = new Set();
+  const seen = new IntersectionObserver(entries => {
+    for (const e of entries) e.isIntersecting ? inView.add(e.target) : inView.delete(e.target);
+    const i = watched.findIndex(s => inView.has(s));
+    select(i < 0 ? null : links[i]);
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  watched.forEach(s => seen.observe(s));
+
+  const pause = document.querySelector('.motion');
+  if (!calm) {
+    pause.hidden = false;
+    pause.addEventListener('click', () => {
+      pause.textContent = root.toggleAttribute('data-still') ? 'Resume background' : 'Pause background';
+    });
+  }
+
+  /* Only Chromium renders SVG filters inside backdrop-filter. */
+  const bends = chromium
+    && matchMedia('(min-width: 48rem)').matches
+    && !matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more)').matches;
+  if (!bends) { addEventListener('resize', place); return; }
+
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.style.cssText = 'position:absolute;width:0;height:0';
+  document.body.append(svg);
+  const make = (tag, attrs, parent) => {
+    const el = document.createElementNS(ns, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    return parent.appendChild(el);
+  };
+  /* Large panes fold what passes under the edge. Small ones only squeeze it, so text never flips. */
+  const map = (w, h, r, bezel, folds) => {
+    const canvas = Object.assign(document.createElement('canvas'), { width: w, height: h });
+    const ctx = canvas.getContext('2d');
+    const image = ctx.createImageData(w, h);
+    const d = image.data;
+    for (let y = 0, n = 0; y < h; y++) for (let x = 0; x < w; x++, n += 4) {
+      const px = x + 0.5 - w / 2, py = y + 0.5 - h / 2;
+      const qx = Math.abs(px) - (w / 2 - r), qy = Math.abs(py) - (h / 2 - r);
+      const ox = Math.max(qx, 0), oy = Math.max(qy, 0), l = Math.hypot(ox, oy);
+      const inside = r - l - Math.min(Math.max(qx, qy), 0);
+      const t = Math.min(1, Math.max(0, 1 - inside / bezel));
+      const m = folds ? 1 - Math.sqrt(1 - t * t) : t * t;
+      const nx = l ? ox / l : +(qx > qy), ny = l ? oy / l : +(qx <= qy);
+      d[n] = 128 - Math.sign(px) * nx * m * 127;
+      d[n + 1] = 128 - Math.sign(py) * ny * m * 127;
+      d[n + 2] = 255 * t * t * (3 - 2 * t);
+      d[n + 3] = 255;
+    }
+    ctx.putImageData(image, 0, 0);
+    return canvas.toDataURL();
+  };
+  const glass = [...document.querySelectorAll('[data-lens]')];
+  const grind = () => glass.forEach((el, i) => {
+    const w = el.offsetWidth, h = el.offsetHeight, size = w + 'x' + h;
+    if (!w || el.dataset.size === size) return;
+    el.dataset.size = size;
+    const bezel = +el.dataset.lens, folds = bezel > 20, tinted = el.classList.contains('tinted');
+    const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius), h / 2, w / 2);
+    const id = `lens-${i}`;
+    document.getElementById(id)?.remove();
+    const box = { x: 0, y: 0, width: w, height: h };
+    const f = make('filter', { id, ...box, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' }, svg);
+    make('feImage', { href: map(w, h, r, bezel, folds), ...box, preserveAspectRatio: 'none', result: 'map' }, f);
+    make('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: folds ? 13 : 9, result: 'frost' }, f);
+    make('feGaussianBlur', { in: 'SourceGraphic', stdDeviation: folds ? 0.8 : 1.6, result: 'clear' }, f);
+    make('feDisplacementMap', { in: 'clear', in2: 'map', scale: bezel * (folds ? 2.8 : 0.95), xChannelSelector: 'R', yChannelSelector: 'G', result: 'bent' }, f);
+    make('feColorMatrix', { in: 'map', values: '0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 1 0 0', result: 'rim' }, f);
+    make('feComposite', { in: 'bent', in2: 'rim', operator: 'in', result: 'edge' }, f);
+    make('feFlood', { result: 'tint' }, f).style.floodColor = tinted ? 'transparent' : el.matches('.bar') ? 'var(--glass-bar)' : 'var(--glass)';
+    const merge = make('feMerge', {}, f);
+    make('feMergeNode', { in: 'frost' }, merge);
+    make('feMergeNode', { in: 'tint' }, merge);
+    make('feMergeNode', { in: 'edge' }, merge);
+    el.style.setProperty('--refract', `saturate(1.6) url(#${id})`);
+    if (!tinted) el.style.background = 'var(--rim-tint)';
+  });
+  let timer;
+  const refit = () => { clearTimeout(timer); timer = setTimeout(() => { place(); grind(); }, 160); };
+  addEventListener('resize', refit);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(grind);
+})();
+</script>
+</body>
 </html>
